@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cbquorb8ukr38"]
+
+[ext_resource type="Texture2D" uid="uid://cvxujm67mtfn7" path="res://assets/blue_panel.png" id="1_i0sit"]
+[ext_resource type="Script" uid="uid://bwxaskp2jjcuu" path="res://scripts/level_button.gd" id="2_6g3el"]
+[ext_resource type="FontFile" uid="uid://b7v2wbpipafoq" path="res://assets/gemunu-libre-v8-latin-700.ttf" id="2_o8246"]
+[ext_resource type="Texture2D" uid="uid://dnaa4o80cdb2f" path="res://assets/green_checkmark.png" id="3_hrusj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hrusj"]
+font = ExtResource("2_o8246")
+font_size = 32
+outline_size = 5
+outline_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+
+[node name="LevelButton" type="NinePatchRect" unique_id=180687359]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("1_i0sit")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+script = ExtResource("2_6g3el")
+
+[node name="LevelLabel" type="Label" parent="." unique_id=1949920930]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "10"
+label_settings = SubResource("LabelSettings_hrusj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CheckMark" type="TextureRect" parent="." unique_id=1739370802]
+visible = false
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 23.0
+offset_bottom = 22.0
+texture = ExtResource("3_hrusj")
