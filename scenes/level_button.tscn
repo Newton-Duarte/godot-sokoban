@@ -17,6 +17,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
+mouse_filter = 0
 texture = ExtResource("1_i0sit")
 patch_margin_left = 8
 patch_margin_top = 8
@@ -50,3 +51,5 @@ offset_top = 2.0
 offset_right = 23.0
 offset_bottom = 22.0
 texture = ExtResource("3_hrusj")
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bsqj2o7k4purv"]
+
+[ext_resource type="Texture2D" uid="uid://825yw4tyq1b" path="res://assets/Purple.png" id="1_2q6dc"]
+[ext_resource type="Script" uid="uid://cuwul2d7cc70" path="res://scripts/level.gd" id="1_w7c3h"]
+
+[node name="Level" type="Node2D" unique_id=9685319]
+script = ExtResource("1_w7c3h")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2070578230]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=758883937]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_2q6dc")
+stretch_mode = 1
