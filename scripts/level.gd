@@ -7,6 +7,7 @@ const SOURCE_ID: int = 1
 @onready var walls_tiles: TileMapLayer = $TileLayers/Walls
 @onready var targets_tiles: TileMapLayer = $TileLayers/Targets
 @onready var boxes_tiles: TileMapLayer = $TileLayers/Boxes
+@onready var camera_2d: Camera2D = $Camera2D
 
 var _tile_size: int = 0
 
@@ -59,6 +60,10 @@ func clear_tiles() -> void:
 	for tile in tile_layers.get_children():
 		tile.clear()
 
+func move_camera() -> void:
+	var tile_map_rect: Rect2i = floor_tiles.get_used_rect()
+	camera_2d.position = tile_map_rect.get_center() * _tile_size
+
 func setup_level() -> void:
 	var level_number: String = GameManager.get_level_selected()
 	var level_layout: LevelLayout = LevelData.get_level_data(level_number)
@@ -69,6 +74,8 @@ func setup_level() -> void:
 	setup_layer(TileLayers.LayerType.Targets, targets_tiles, level_layout)
 	setup_layer(TileLayers.LayerType.Boxes, boxes_tiles, level_layout)
 	setup_layer(TileLayers.LayerType.TargetBoxes, boxes_tiles, level_layout)
+	
+	move_camera()
 
 func placeholder() -> void:
 	pass
