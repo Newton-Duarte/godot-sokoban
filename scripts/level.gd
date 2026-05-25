@@ -8,8 +8,10 @@ const SOURCE_ID: int = 1
 @onready var targets_tiles: TileMapLayer = $TileLayers/Targets
 @onready var boxes_tiles: TileMapLayer = $TileLayers/Boxes
 @onready var camera_2d: Camera2D = $Camera2D
+@onready var player: AnimatedSprite2D = $Player
 
 var _tile_size: int = 0
+var _player_tile: Vector2i = Vector2i.ZERO
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("exit"):
@@ -22,6 +24,10 @@ func _ready() -> void:
 	_tile_size = floor_tiles.tile_set.tile_size.x
 	print("Level loaded: %s" % GameManager.get_level_selected())
 	setup_level()
+
+func place_player_on_tile(tile_coords: Vector2i) -> void:
+	player.position = Vector2(tile_coords * _tile_size)
+	_player_tile = tile_coords
 
 func get_atlas_coords(layer_type: TileLayers.LayerType) -> Vector2i:
 	match layer_type:
@@ -74,6 +80,8 @@ func setup_level() -> void:
 	setup_layer(TileLayers.LayerType.Targets, targets_tiles, level_layout)
 	setup_layer(TileLayers.LayerType.Boxes, boxes_tiles, level_layout)
 	setup_layer(TileLayers.LayerType.TargetBoxes, boxes_tiles, level_layout)
+	
+	place_player_on_tile(level_layout.get_player_start())
 	
 	move_camera()
 

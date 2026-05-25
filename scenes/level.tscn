@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://825yw4tyq1b" path="res://assets/Purple.png" id="1_2q6dc"]
 [ext_resource type="Script" uid="uid://cuwul2d7cc70" path="res://scripts/level.gd" id="1_w7c3h"]
 [ext_resource type="TileSet" uid="uid://diqaqxfwvgbst" path="res://resources/tiles.tres" id="3_w8frs"]
+[ext_resource type="PackedScene" uid="uid://whnigcjici5u" path="res://scenes/player.tscn" id="4_mx8sn"]
 
 [node name="Level" type="Node2D" unique_id=9685319]
 script = ExtResource("1_w7c3h")
@@ -40,3 +41,7 @@ tile_set = ExtResource("3_w8frs")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1813968130]
 position = Vector2(344, 261)
 zoom = Vector2(1.5, 1.5)
+
+[node name="Player" parent="." unique_id=557974682 instance=ExtResource("4_mx8sn")]
+position = Vector2(450, 289)
+autoplay = "default"
