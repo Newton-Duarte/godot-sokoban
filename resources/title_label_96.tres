@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://c0krmqpitt3kx"]
+
+[ext_resource type="FontFile" uid="uid://b7v2wbpipafoq" path="res://assets/gemunu-libre-v8-latin-700.ttf" id="1_mb8xg"]
+
+[resource]
+font = ExtResource("1_mb8xg")
+font_size = 96
+outline_size = 15
+outline_color = Color(0.3019608, 0.32941177, 1, 1)
