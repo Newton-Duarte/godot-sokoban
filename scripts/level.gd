@@ -9,6 +9,7 @@ const SOURCE_ID: int = 1
 @onready var boxes_tiles: TileMapLayer = $TileLayers/Boxes
 @onready var camera_2d: Camera2D = $Camera2D
 @onready var player: AnimatedSprite2D = $Player
+@onready var game_ui: GameUI = $CanvasLayer2/GameUI
 
 var _tile_size: int = 0
 var _player_tile: Vector2i = Vector2i.ZERO
@@ -88,11 +89,12 @@ func player_move(move_direction: Vector2i) -> void:
 	
 	place_player_on_tile(destination)
 	_moves_made += 1
+	game_ui.set_moves_label(_moves_made)
 	check_game_over()
 
 func _ready() -> void:
 	_tile_size = floor_tiles.tile_set.tile_size.x
-	print("Level loaded: %s" % GameManager.get_level_selected())
+	game_ui.set_moves_label(_moves_made)
 	setup_level()
 
 func place_player_on_tile(tile_coords: Vector2i) -> void:

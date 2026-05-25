@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bwp4fod1ibaqv"]
+
+[ext_resource type="Script" uid="uid://ck7aolprkx2m" path="res://scripts/game_ui.gd" id="1_rns2u"]
+[ext_resource type="LabelSettings" uid="uid://bejb8bna43v0v" path="res://assets/GM_white_32.tres" id="1_yubou"]
+
+[node name="GameUI" type="Control" unique_id=247498270]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rns2u")
+
+[node name="MC" type="MarginContainer" parent="." unique_id=1055327393]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VB" type="VBoxContainer" parent="MC" unique_id=1365120615]
+layout_mode = 2
+
+[node name="HB" type="HBoxContainer" parent="MC/VB" unique_id=1354713502]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MC/VB/HB" unique_id=135402436]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Level"
+label_settings = ExtResource("1_yubou")
+
+[node name="LevelLabel" type="Label" parent="MC/VB/HB" unique_id=684372732]
+layout_mode = 2
+text = "99"
+label_settings = ExtResource("1_yubou")
+
+[node name="HB2" type="HBoxContainer" parent="MC/VB" unique_id=563900140]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MC/VB/HB2" unique_id=1639056486]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Moves"
+label_settings = ExtResource("1_yubou")
+
+[node name="MovesLabel" type="Label" parent="MC/VB/HB2" unique_id=253254506]
+layout_mode = 2
+text = "99"
+label_settings = ExtResource("1_yubou")
+
+[node name="HB3" type="HBoxContainer" parent="MC/VB" unique_id=497529646]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MC/VB/HB3" unique_id=342577921]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Best"
+label_settings = ExtResource("1_yubou")
+
+[node name="BestLabel" type="Label" parent="MC/VB/HB3" unique_id=650385494]
+layout_mode = 2
+text = "--"
+label_settings = ExtResource("1_yubou")

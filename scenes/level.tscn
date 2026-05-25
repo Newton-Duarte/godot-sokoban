@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cuwul2d7cc70" path="res://scripts/level.gd" id="1_w7c3h"]
 [ext_resource type="TileSet" uid="uid://diqaqxfwvgbst" path="res://resources/tiles.tres" id="3_w8frs"]
 [ext_resource type="PackedScene" uid="uid://whnigcjici5u" path="res://scenes/player.tscn" id="4_mx8sn"]
+[ext_resource type="PackedScene" uid="uid://bwp4fod1ibaqv" path="res://scenes/game_ui.tscn" id="5_ppgk2"]
 
 [node name="Level" type="Node2D" unique_id=9685319]
 script = ExtResource("1_w7c3h")
@@ -45,3 +46,7 @@ zoom = Vector2(1.5, 1.5)
 [node name="Player" parent="." unique_id=557974682 instance=ExtResource("4_mx8sn")]
 position = Vector2(450, 289)
 autoplay = "default"
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1660545907]
+
+[node name="GameUI" parent="CanvasLayer2" unique_id=247498270 instance=ExtResource("5_ppgk2")]
