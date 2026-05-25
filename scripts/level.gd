@@ -12,6 +12,9 @@ const SOURCE_ID: int = 1
 
 var _tile_size: int = 0
 var _player_tile: Vector2i = Vector2i.ZERO
+var _game_over: bool = false
+var _level_selected: String = "1"
+var _moves_made: int = 0
 
 func get_input_direction() -> Vector2i:
 	var move_direction: Vector2i = Vector2i.ZERO
@@ -35,6 +38,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if event.is_action_pressed("reload"):
 		get_tree().reload_current_scene()
+	
+	if _game_over:
+		return
 	
 	var move_direction: Vector2i = get_input_direction()
 	
@@ -64,6 +70,14 @@ func move_box(box_tile: Vector2i, move_direction: Vector2i) -> void:
 	
 	boxes_tiles.set_cell(destination, SOURCE_ID, get_atlas_coords(target_layer_type))
 
+func check_game_over() -> void:
+	for tile in targets_tiles.get_used_cells():
+		if !cell_is_box(tile):
+			return
+	
+	_game_over = true
+	var was_best_score: bool = GameManager.level_completed(_level_selected, _moves_made)
+
 func player_move(move_direction: Vector2i) -> void:
 	var destination: Vector2i = _player_tile + move_direction
 	
@@ -73,6 +87,8 @@ func player_move(move_direction: Vector2i) -> void:
 		move_box(destination, move_direction)
 	
 	place_player_on_tile(destination)
+	_moves_made += 1
+	check_game_over()
 
 func _ready() -> void:
 	_tile_size = floor_tiles.tile_set.tile_size.x
@@ -125,8 +141,8 @@ func move_camera() -> void:
 	camera_2d.position = tile_map_rect.get_center() * _tile_size
 
 func setup_level() -> void:
-	var level_number: String = GameManager.get_level_selected()
-	var level_layout: LevelLayout = LevelData.get_level_data(level_number)
+	_level_selected = GameManager.get_level_selected()
+	var level_layout: LevelLayout = LevelData.get_level_data(_level_selected)
 	clear_tiles()
 	
 	setup_layer(TileLayers.LayerType.Floor, floor_tiles, level_layout)
