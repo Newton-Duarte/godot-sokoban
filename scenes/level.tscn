@@ -36,3 +36,7 @@ tile_set = ExtResource("3_w8frs")
 [node name="Boxes" type="TileMapLayer" parent="TileLayers" unique_id=1476640173]
 tile_map_data = PackedByteArray("AAANAAsAAQABAAAAAAAQAAsAAQABAAAAAAARAA0AAQABAAAAAAASAA0AAQABAAAAAAATAA0AAQABAAAAAAA=")
 tile_set = ExtResource("3_w8frs")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1813968130]
+position = Vector2(344, 261)
+zoom = Vector2(1.5, 1.5)
