@@ -1,10 +1,14 @@
 extends Node2D
 
+const SOURCE_ID: int = 1
+
 @onready var tile_layers: Node2D = $TileLayers
 @onready var floor_tiles: TileMapLayer = $TileLayers/Floor
 @onready var walls_tiles: TileMapLayer = $TileLayers/Walls
 @onready var targets_tiles: TileMapLayer = $TileLayers/Targets
 @onready var boxes_tiles: TileMapLayer = $TileLayers/Boxes
+
+var _tile_size: int = 0
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("exit"):
@@ -14,8 +18,57 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().reload_current_scene()
 
 func _ready() -> void:
+	_tile_size = floor_tiles.tile_set.tile_size.x
 	print("Level loaded: %s" % GameManager.get_level_selected())
+	setup_level()
 
+func get_atlas_coords(layer_type: TileLayers.LayerType) -> Vector2i:
+	match layer_type:
+		TileLayers.LayerType.Floor:
+			return Vector2i(randi_range(3, 8), 0)
+		TileLayers.LayerType.Walls:
+			return Vector2i(2, 0)
+		TileLayers.LayerType.Targets:
+			return Vector2i(9, 0)
+		TileLayers.LayerType.TargetBoxes:
+			return Vector2i(0, 0)
+		TileLayers.LayerType.Boxes:
+			return Vector2i(1, 0)
+		_:
+			return Vector2i.ZERO
+
+func add_tile(
+	layer_type: TileLayers.LayerType,
+	tile_coords: Vector2i,
+	map: TileMapLayer
+) -> void:
+	var atlas_coords: Vector2i = get_atlas_coords(layer_type)
+	map.set_cell(tile_coords, SOURCE_ID, atlas_coords)
+	
+
+func setup_layer(
+	layer_type: TileLayers.LayerType,
+	map: TileMapLayer,
+	level_layout: LevelLayout
+) -> void:
+	var tiles: Array[Vector2i] = level_layout.get_tiles_for_layer(layer_type)
+	for tile_coord in tiles:
+		add_tile(layer_type, tile_coord, map)
+
+func clear_tiles() -> void:
+	for tile in tile_layers.get_children():
+		tile.clear()
+
+func setup_level() -> void:
+	var level_number: String = GameManager.get_level_selected()
+	var level_layout: LevelLayout = LevelData.get_level_data(level_number)
+	clear_tiles()
+	
+	setup_layer(TileLayers.LayerType.Floor, floor_tiles, level_layout)
+	setup_layer(TileLayers.LayerType.Walls, walls_tiles, level_layout)
+	setup_layer(TileLayers.LayerType.Targets, targets_tiles, level_layout)
+	setup_layer(TileLayers.LayerType.Boxes, boxes_tiles, level_layout)
+	setup_layer(TileLayers.LayerType.TargetBoxes, boxes_tiles, level_layout)
 
 func placeholder() -> void:
 	pass
