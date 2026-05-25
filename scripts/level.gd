@@ -39,8 +39,40 @@ func _unhandled_input(event: InputEvent) -> void:
 	var move_direction: Vector2i = get_input_direction()
 	
 	if move_direction != Vector2i.ZERO:
-		place_player_on_tile(_player_tile + move_direction)
+		player_move(move_direction)
+
+func cell_is_wall(cell: Vector2i) -> bool:
+	return cell in walls_tiles.get_used_cells()
+
+func cell_is_box(cell: Vector2i) -> bool:
+	return cell in boxes_tiles.get_used_cells()
+
+func cell_is_empty(cell: Vector2i) -> bool:
+	return !cell_is_wall(cell) and !cell_is_box(cell)
+
+func box_can_move(box_tile: Vector2i, direction: Vector2i) -> bool:
+	return cell_is_empty(box_tile + direction)
+
+func move_box(box_tile: Vector2i, move_direction: Vector2i) -> void:
+	var destination: Vector2i = box_tile + move_direction
 	
+	boxes_tiles.erase_cell(box_tile)
+	var target_layer_type: TileLayers.LayerType = TileLayers.LayerType.Boxes
+	
+	if destination in targets_tiles.get_used_cells():
+		target_layer_type = TileLayers.LayerType.TargetBoxes
+	
+	boxes_tiles.set_cell(destination, SOURCE_ID, get_atlas_coords(target_layer_type))
+
+func player_move(move_direction: Vector2i) -> void:
+	var destination: Vector2i = _player_tile + move_direction
+	
+	if cell_is_wall(destination): return
+	if cell_is_box(destination) and !box_can_move(destination, move_direction): return
+	if cell_is_box(destination):
+		move_box(destination, move_direction)
+	
+	place_player_on_tile(destination)
 
 func _ready() -> void:
 	_tile_size = floor_tiles.tile_set.tile_size.x
