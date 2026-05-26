@@ -78,6 +78,7 @@ func check_game_over() -> void:
 	
 	_game_over = true
 	var was_best_score: bool = GameManager.level_completed(_level_selected, _moves_made)
+	game_ui.show_game_over(_moves_made, was_best_score)
 
 func player_move(move_direction: Vector2i) -> void:
 	var destination: Vector2i = _player_tile + move_direction

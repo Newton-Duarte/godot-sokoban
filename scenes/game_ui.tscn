@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://ck7aolprkx2m" path="res://scripts/game_ui.gd" id="1_rns2u"]
 [ext_resource type="LabelSettings" uid="uid://bejb8bna43v0v" path="res://assets/GM_white_32.tres" id="1_yubou"]
+[ext_resource type="Texture2D" uid="uid://bep3ts67g475w" path="res://assets/panel_beigeLight.png" id="3_bt76a"]
+[ext_resource type="LabelSettings" path="res://assets/LG_Blue_48.tres" id="4_djwj0"]
+[ext_resource type="FontFile" uid="uid://je5ym3yh0md3" path="res://assets/LuckiestGuy-Regular.ttf" id="5_e0pfi"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_o3bws"]
+font = ExtResource("5_e0pfi")
+font_size = 32
+font_color = Color(0.94782525, 0.7761203, 0.22688904, 1)
+outline_size = 16
+outline_color = Color(0.368627, 0.380392, 0.85098, 1)
 
 [node name="GameUI" type="Control" unique_id=247498270]
 layout_mode = 3
@@ -68,3 +78,64 @@ label_settings = ExtResource("1_yubou")
 layout_mode = 2
 text = "--"
 label_settings = ExtResource("1_yubou")
+
+[node name="GameOver" type="NinePatchRect" parent="." unique_id=1195868495]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -180.0
+offset_right = 280.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_bt76a")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="MC" type="MarginContainer" parent="GameOver" unique_id=1594230913]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VB" type="VBoxContainer" parent="GameOver/MC" unique_id=881110389]
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="Label" type="Label" parent="GameOver/MC/VB" unique_id=298697457]
+layout_mode = 2
+text = "Level Complete"
+label_settings = ExtResource("4_djwj0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VB" type="VBoxContainer" parent="GameOver/MC/VB" unique_id=1701552340]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TookMovesLabel" type="Label" parent="GameOver/MC/VB/VB" unique_id=1367568771]
+layout_mode = 2
+text = "YOU TOOK XXX MOVES"
+label_settings = ExtResource("1_yubou")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NewRecordLabel" type="Label" parent="GameOver/MC/VB/VB" unique_id=1778839778]
+layout_mode = 2
+text = "A NEW RECORD!"
+label_settings = SubResource("LabelSettings_o3bws")
+horizontal_alignment = 1
+vertical_alignment = 1
